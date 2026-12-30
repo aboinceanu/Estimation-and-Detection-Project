@@ -1,7 +1,8 @@
 import numpy as np
 import scipy as sp
-from scipy.io import loadmat
 import matplotlib.pyplot as plt
+from scipy.io import loadmat
+from pathlib import Path
 
 g = 9.80665
 sigma_noise = 0.024
@@ -9,9 +10,11 @@ observations_per_direction = 30
 num_directions = 25
 num_MC = 500
 
-eta_file = loadmat(r"C:\Users\L3PyT\OneDrive\Desktop\Anthony\Uni\MSc\E&D\Project\accel_data (2)\Eta.mat")
-theta_true_file = loadmat(r"C:\Users\L3PyT\OneDrive\Desktop\Anthony\Uni\MSc\E&D\Project\accel_data (2)\Theta.mat")
-measurements_file = loadmat(r"C:\Users\L3PyT\OneDrive\Desktop\Anthony\Uni\MSc\E&D\Project\accel_data (2)\Measurements.mat")
+data_dir = Path(__file__).parent / "accel_data (2)"
+
+eta_file = loadmat(data_dir / "Eta.mat")
+theta_true_file = loadmat(data_dir / "Theta.mat")
+measurements_file = loadmat(data_dir / "Measurements.mat")
 
 eta = eta_file['Eta'].flatten().reshape(25,2)
 theta_true = theta_true_file['Theta']
